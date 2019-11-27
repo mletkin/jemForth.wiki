@@ -48,7 +48,7 @@ In machine oriented implementations a word is referenced through a number pointi
 memory location where the word definition begins. There are systems that reference word
 through exeecution tokens mapping physical memory addresses to logical tokens.
 
-jemForth tries to mix both vatriants. Ever word can be referenced by an <code>Integer</coe> object
+jemForth tries to mix both vatriants. Ever word can be referenced by an <code>Integer</code> object
 that serves as execution token. The 32bit integer number represented by the object defines
 the position of the word in a virtual linear address space. Every byte of the word'a pfa
 can be accessed by a 32bit integer. The calculation is explained and done in the <code>MemoryMapper</code> class.
