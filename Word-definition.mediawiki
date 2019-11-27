@@ -1,3 +1,4 @@
+=memory representation=
 A word is usually stored as a consecutive block of bytes of fixed length.
 The dictionary is a linked list of words, each word points to the previously defined word. 
 
@@ -42,5 +43,13 @@ implemented as fields. The cfa is implemented as lambda expression. The pfa is i
 according to the needs of the word type. The jemForth word definition is not as generis as
 its machine oriented counterpart. This is possible but neither efficent nor readable.  
 
+=referencing words=
+In machine oriented implementations a word is referenced through a number pointing to the
+memory location where the word definition begins. There are systems that reference word
+through exeecution tokens mapping physical memory addresses to logical tokens.
 
-   
+jemForth tries to mix both vatriants. Ever word can be referenced by an <code>Integer</coe> object
+that serves as execution token. The 32bit integer number represented by the object defines
+the position of the word in a virtual linear address space. Every byte of the word'a pfa
+can be accessed by a 32bit integer. The calculation is explained and done in the <code>MemoryMapper</code> class.
+Only the pfa bytes can be addresses in this way, the other fields are not accessible this way. 
