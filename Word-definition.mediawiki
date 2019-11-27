@@ -1,0 +1,46 @@
+A word is usually stored as a consecutive block of bytes of fixed length.
+The dictionary is a linked list of words, each word points to the previously defined word. 
+
+The typical memory layout of a single word definition for a 8-bit system looks somewhat like this.
+Each line contains two bytes or 16 bit, forming a 16 bit word:
+ +---------------------+---------------------+
+ | name length         |  1st name char      |
+ +---------------------+---------------------+
+ |         ...         |  last name char     |
+ +---------------------+---------------------+
+ | pointer to the beginning of previous word |
+ +---------------------+---------------------+
+ | pointer to code to be executed            |
+ +---------------------+---------------------+
+ | arbitrary data                            |
+ +---------------------+---------------------+
+ | ...                                       |
+ +---------------------+---------------------+
+
+The first byte contains the length of the words name. The high bit of the length byte is 
+commonly used as "immediate flag". When set the word is an immediate word.
+In this case length of the name field is limited to 127.
+
+The following <length> bytes contain the name of the word.
+
+The next word ist the link field area (lfa). It contains a pointer to the previous word
+in the dictionary. It is used to retrieve word definitions by name.
+
+The next word ist the code field area (cfa). It contains a pointer to the code that is
+executed when the word is interpreted. In a real forth system it points to a block of
+machine code that can be executed directly by the processor.   
+
+The rest of the word is the parameter field area (pfa). What the pfa contains and how
+is is interpreted is controlled by the defining word that created the word. The user my
+create defining words that do whatever he likes to.
+
+The pfa of a colon definition for example contain a sequence of references to word definitions
+to be executed when the colon word is executed.
+
+jemForth uses instances of the class <code>Word</code> to define words. The different areas are
+implemented as fields. The cfa is implemented as lambda expression. The pfa is implemented
+according to the needs of the word type. The jemForth word definition is not as generis as
+its machine oriented counterpart. This is possible but neither efficent nor readable.  
+
+
+   
