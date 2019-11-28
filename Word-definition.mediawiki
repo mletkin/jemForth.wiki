@@ -61,10 +61,17 @@ jemForth uses different Word derived classes for different word types. The resul
 is much more readable and java features can be used for optimization.
 
 Currently the following word tpes are defined:
-*ColonWord 
-*ConstantWord
-*InternalWord
-*StringWord
-*UserVariableWord
-*VariableWord
-*VocabularyWord
+;ColonWord
+:contains a colon definition 
+;ConstantWord
+:contains a single cell constant that's immutable
+;InternalWord
+:contains a lambda expression implementing <code>Command</code>
+;StringWord
+:contains a Java String 
+;UserVariableWord
+:read/write access to a single cell data stored anywhere value through lambda expressions
+;VariableWord
+:read/write access to a single cell data sored in a field of the word
+;VocabularyWord
+:defines a forth vocabulary
