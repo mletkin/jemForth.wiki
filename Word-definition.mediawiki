@@ -52,4 +52,19 @@ jemForth tries to mix both vatriants. Ever word can be referenced by an <code>In
 that serves as execution token. The 32bit integer number represented by the object defines
 the position of the word in a virtual linear address space. Every byte of the word'a pfa
 can be accessed by a 32bit integer. The calculation is explained and done in the <code>MemoryMapper</code> class.
-Only the pfa bytes can be addresses in this way, the other fields are not accessible this way. 
+Only the pfa bytes can be addresses in this way, the other fields are not accessible this way.
+
+=different classes for different words=
+In real forth systems there is no difference between the different word types.
+It would be an interesting excercise to implement words in java-forth in the same way.
+jemForth uses different Word derived classes for different word types. The resulting java code
+is much more readable and java features can be used for optimization.
+
+Currently the following word tpes are defined:
+*ColonWord 
+*ConstantWord
+*InternalWord
+*StringWord
+*UserVariableWord
+*VariableWord
+*VocabularyWord
