@@ -25,7 +25,8 @@ and maybe that will be done in a future version.
 =Forth83Engine=
 This is the implementation of a 8bit Forth-83 system. It
 *adds (nearly) all words defined in the Forth-83 standard to the (default) dictionary.
-*defines fields that implement forth-83 specific user variables such as blk hld scr and span.*instantiates the block buffer subsystem used for standard forth access to the mass storage (such as hard or floppy disks).
+*defines fields that implement forth-83 specific user variables such as blk hld scr and span.
+*instantiates the block buffer subsystem used for standard forth access to the mass storage (such as hard or floppy disks).
 *adds some helpful words not contained in the Forth-83 standard.
 Since it is derived from the JemForth engine, it supports number system prefixes like the dollar-sign
 for hex numbers. This is a convenient way to define number literals in a specific numeral sytem without 
