@@ -1,0 +1,1 @@
+[[About the implementation of jemForth Word definitions.|Word definition]]
