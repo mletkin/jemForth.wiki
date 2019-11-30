@@ -1,1 +1,3 @@
-[[About the implementation of jemForth Word definitions.|https://github.com/mletkin/jemForth/wiki/Word-definition]]
+[[The heart of jemForth: the Forth engine|https://github.com/mletkin/jemForth/wiki/Forth-Engine]]
+[[About the implementation of jemForth word definitions|https://github.com/mletkin/jemForth/wiki/Word-definition]]
+[[Overview over the Forth graphical IDE|https://github.com/mletkin/jemForth/wiki/IDE]]
